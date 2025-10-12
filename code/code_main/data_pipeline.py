@@ -12,7 +12,7 @@ def get_data_generators(data_dir=r"D:\GITHUB\myProject\DFdetection\data\dataset"
 
     # --- Chỉ normalization cho validation ---
     val_datagen = ImageDataGenerator(rescale=1./255)
-
+    
     # --- Tập train ---
     train_gen = train_datagen.flow_from_directory(
         directory=f'{data_dir}/train',
