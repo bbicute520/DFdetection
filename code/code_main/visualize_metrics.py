@@ -3,8 +3,8 @@ import matplotlib.pyplot as plt
 def plot_metrics(history):
     # --- Loss ---
     plt.figure(figsize=(8,4))
-    plt.plot(history.history['loss'], label='Train Loss')
-    plt.plot(history.history['val_loss'], label='Val Loss')
+    plt.plot(history.history['loss'], label='Training Loss')
+    plt.plot(history.history['val_loss'], label='Validation Loss')
     plt.title('Loss Curve')
     plt.xlabel('Epoch')
     plt.ylabel('Loss')

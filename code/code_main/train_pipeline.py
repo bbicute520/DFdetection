@@ -2,10 +2,9 @@ import os
 import tensorflow as tf
 from tensorflow.keras.callbacks import ModelCheckpoint, TensorBoard
 from model_cnn import build_baseline_cnn
+from datetime import datetime
 
 def train_model(train_gen, val_gen, epochs=10, checkpoint_path='checkpoints/baseline_cnn.h5'):
-
-
     # --- Tạo thư mục lưu checkpoint nếu chưa có ---
     os.makedirs(os.path.dirname(checkpoint_path), exist_ok=True)
 
@@ -34,8 +33,15 @@ def train_model(train_gen, val_gen, epochs=10, checkpoint_path='checkpoints/base
 
     # TensorBoard log mỗi epoch
     log_dir = "logs"
-    tensorboard_cb = TensorBoard(log_dir=log_dir)
-
+    tensorboard_cb = TensorBoard(log_dir="logs_safe")
+    log_dir = f"logs_safe/{datetime.now().strftime('%Y%m%d-%H%M%S')}"
+    tensorboard_cb = TensorBoard(
+        log_dir=log_dir,
+        histogram_freq=1,
+        write_graph=True,
+        write_images=False
+    )
+    
     # --- Huấn luyện ---
     print("\n Bắt đầu quá trình huấn luyện...\n")
     history = model.fit(
