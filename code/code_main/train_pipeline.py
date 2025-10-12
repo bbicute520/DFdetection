@@ -37,7 +37,7 @@ def train_model(train_gen, val_gen, epochs=10, checkpoint_path='checkpoints/base
     tensorboard_cb = TensorBoard(log_dir=log_dir)
 
     # --- Huấn luyện ---
-    print("\n🧠 Bắt đầu quá trình huấn luyện...\n")
+    print("\n Bắt đầu quá trình huấn luyện...\n")
     history = model.fit(
         train_gen,                       # tập train
         validation_data=val_gen,         # tập validation
